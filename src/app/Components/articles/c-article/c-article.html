@@ -1,0 +1,35 @@
+<div class="c-articulo">
+    <img src="{{imageUrl}}" alt="image" class="c-articulo__imagen-principal">
+    <h3 class="c-articulo__nombre">{{name}}</h3>
+    <p class="c-articulo__precios">
+        <span class="c-articulo__precio c-articulo__precio--actual">{{currentPrice | currency}}</span>
+        &nbsp;
+        @if (previousPrice != currentPrice) {
+            <span class="c-articulo__precio c-articulo__precio--anterior">{{previousPrice | currency}}</span>
+        }
+        
+    </p>
+    <p>
+        <span class="c-articulo__valoracion">{{rating}}</span>
+        <span class="c-articulo__valoracion-icono">⭐</span>
+        <span class="c-articulo__numero-opiniones">{{reviewCount}}</span>
+    </p>
+    <p class="c-articulo__envio">
+        🚚
+        @if (deliveryPrice <= 0) {
+            <span class="c-articulo__precio c-articulo__precio--envio">Envio gratis</span>
+        }
+
+        @if (deliveryDate.toDateString() != tomorrow.toDateString()) {
+            <span class="c-articulo__envio-fecha">Recíbelo a partir del {{deliveryDate.getDay()}} {{deliveryDate.getMonth()}}</span>
+        } @else {
+            <span class="c-articulo__envio-fecha">Entrega mañana</span>
+        }
+        
+    </p>
+
+    @if (otherShippingOptions) {
+        <p class="c-articulo__otros-envios">Otros opciones disponibles</p>
+    }
+    
+</div>
